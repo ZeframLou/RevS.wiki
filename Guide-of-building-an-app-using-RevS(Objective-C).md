@@ -1,0 +1,58 @@
+##Intro
+Welcome.I'm glad you chose to adopt RevS.The API of RevS is very easy to use.The following is the guide to use RevS in your app.
+
+##Initialize
+    [[RSNodeManage sharedInstance]join];//Join the network
+    [[RSDownload sharedInstance] addDelegate:self];//Add delegate and start listening download requests
+    [[RSUpload sharedInstance] addDelegate:self];//Add delegate and start listening upload requests
+    
+
+##Download
+    [[RSDownload sharedInstance] downloadFile:fileName];
+    
+###Download Delegate
+    - (void)didDownloadFile:(NSString *)fileName
+    {
+        //Do stuff with the downloaded file
+        //All files are stored in the STORED_DATA_DIRECTORY.See RSConstants.h and change it if you want.
+    }
+    
+##Upload
+    [RSUpload uploadFile:fileName];
+    
+###Upload Delegate
+    - (void)didUploadFile:(NSString *)fileName
+    {
+        //Do stuff
+        //All files are stored in the STORED_DATA_DIRECTORY.See RSConstants.h and change it if you want.
+        //NOTE:this method is called when the upload request was received by someone and asked for this file.
+        //It doesn't necessarily means that the upload was succeeded.
+    }
+    
+##Messaging
+
+###Initialize
+    RSMessager *messager = [RSMessager messagerWithPort:port];
+    [messager addDelegate:self];
+    
+###Send message
+    [messager sendTcpMessage:messageString toHost:host];//All messages are encrypted with AES-256,so you need to decrypt the received  
+    data using the decryptData:withKey: method.Don't forget to change the code defined in RSConstants.h
+
+###Message delegate
+    - (void)messager:(RSMessager *)messager didRecieveData:(NSData *)data tag:(NSInteger)tag
+    {
+        NSString *message = [NSData decryptData:data withKey:CODE];//Don't forget to change the code defined in RSConstants.h
+        //The tag argument is for your own convenience,you can use it as an array index,identifier,etc.
+    }
+    - (void)messager:(RSMessager *)messager didWriteDataWithTag:(NSInteger)tag
+    {
+        //Do stuff
+    }
+
+##Network actions
+###Join the network
+    [[RSNodeManage sharedInstance]join];
+
+###Leave the network
+    [[RSNodeManage sharedInstance]quit];
