@@ -1,5 +1,6 @@
 ##Intro
-This wiki page describes the logics behind RevS.If you want to build your own implementation,you should read this page thoroughly.Of course,if you have better ideas,you can edit this page,add them,and build your implementation upon it.
+This wiki page describes the logics behind RevS.If you want to build your own implementation,you should read this page thoroughly.Of course,if you have better ideas,you can edit this page,add them,and build your implementation upon it.  
+RevS uses APS(Adaptive Probabilistic Search) as its search algorithm.See this [Link](http://drum.lib.umd.edu/bitstream/1903/1263/1/CS-TR-4451.pdf) to learn more.
 
 ##Joining and leaving the network
 
@@ -11,8 +12,6 @@ This wiki page describes the logics behind RevS.If you want to build your own im
 RevS sends a message to all of the neighbors,telling them that this device is offline.Format: **QUIT_Address** .
 
 ##Downloading
-RevS uses APS(Adaptive Probabilistic Search) as its search algorithm.See this [Link](http://drum.lib.umd.edu/bitstream/1903/1263/1/CS-TR-4451.pdf) to learn more.
-
 1. The local device sends a message to **K** neighbors(K defined in RSConstants.h)with the highest probability value.Format: **S_requesterIP;localAddress;fileName;timeToLive** .
 2. The remote device checks if it has the requested file.
  * If it has the file,then it sends a message to the requester telling that it has the file.Format: **HASFILE_fileName;localAddress** .Then,it sends another message to the previous sender of the search query,increases the probability value on this path.Format: **INC_increaseAmount;localAddress** .
