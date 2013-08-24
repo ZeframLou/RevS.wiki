@@ -24,3 +24,6 @@ RevS sends a message to all of the neighbors,telling them that this device is of
 2. The remote devices replie the message.Format: **ASKFILE_fileName;localAddress;timeToLive** .
 3. The local device sends the file's data to the remote devices.Format: **SENDFILE_fileName;dataString;timeToLive;localAddress** .
 4. The remote devices save the file,pass the file to their neighbors,repeat from the top until the **timeToLive** turns to zero.
+
+##Server
+Though RevS adopts P2P,RevS still needs a server to function.But,the server is only needed when a device is bootstrapping.You can also use your server for other purposes,like sending push messages.
