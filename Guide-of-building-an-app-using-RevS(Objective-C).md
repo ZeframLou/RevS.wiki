@@ -32,20 +32,20 @@ Welcome.I'm glad you chose to adopt RevS.The API of RevS is very easy to use.The
 ##Messaging
 
 ###Initialize
-    RSMessager *messager = [RSMessager messagerWithPort:port];
-    [messager addDelegate:self];
+    RSMessenger *messenger = [RSMessenger messengerWithPort:port];
+    [messenger addDelegate:self];
     
 ###Send message
-    [messager sendTcpMessage:messageString toHost:host];//All messages are encrypted with AES-256,so you need to decrypt the received  
+    [messenger sendTcpMessage:messageString toHost:host];//All messages are encrypted with AES-256,so you need to decrypt the received  
     data using the decryptData:withKey: method.Don't forget to change the code defined in RSConstants.h
 
 ###Message delegate
-    - (void)messager:(RSMessager *)messager didRecieveData:(NSData *)data tag:(NSInteger)tag
+    - (void)messenger:(RSMessager *)messenger didRecieveData:(NSData *)data tag:(NSInteger)tag
     {
-        NSString *message = [NSData decryptData:data withKey:CODE];//Don't forget to change the code defined in RSConstants.h
+        NSString *message = [NSData decryptData:data withKey:MESSAGE_CODE];//Don't forget to change the code defined in RSConstants.h
         //The tag argument is for your own convenience,you can use it as an array index,identifier,etc.
     }
-    - (void)messager:(RSMessager *)messager didWriteDataWithTag:(NSInteger)tag
+    - (void)messenger:(RSMessager *)messenger didWriteDataWithTag:(NSInteger)tag
     {
         //Do stuff
     }
