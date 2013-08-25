@@ -2,13 +2,13 @@
 Welcome.I'm glad you chose to adopt RevS.The API of RevS is very easy to use.The following is the guide to use RevS in your app.
 
 ##Initialize
-    [[RSNodeManage sharedInstance]join];//Join the network
-    [[RSDownload sharedInstance] addDelegate:self];//Add delegate and start listening download requests
-    [[RSUpload sharedInstance] addDelegate:self];//Add delegate and start listening upload requests
+    [RSNodeManage join];//Join the network
+    [RSDownload addDelegate:self];//Add delegate and start listening download requests
+    [RSUpload addDelegate:self];//Add delegate and start listening upload requests
     
 
 ##Download
-    [[RSDownload sharedInstance] downloadFile:fileName];
+    [RSDownload downloadFile:fileName];
     
 ###Download Delegate
     - (void)didDownloadFile:(NSString *)fileName
@@ -52,7 +52,10 @@ Welcome.I'm glad you chose to adopt RevS.The API of RevS is very easy to use.The
 
 ##Network actions
 ###Join the network
-    [[RSNodeManage sharedInstance]join];
+    [RSNodeManage join];
 
 ###Leave the network
-    [[RSNodeManage sharedInstance]quit];
+    [RSNodeManage quit];
+
+##Sharing data between apps
+All messages sent by RevS are AES-256 encrypted.If you want to let your app share data with another RevS app,you would need to contact the developer of that app and share the encryption code.You can also use the same code in your different apps,in order to create a bigger P2P network.
