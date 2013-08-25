@@ -5,3 +5,4 @@
 
 ###Logics
  * [Logics behind RevS](https://github.com/theGreatLzbdd/RevS/wiki/Logics-behind-RevS)
+ * [RevS Message Protocol](https://github.com/theGreatLzbdd/RevS/wiki/RevS-Message-Protocol)
