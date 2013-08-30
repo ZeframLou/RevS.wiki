@@ -27,3 +27,6 @@ RevS sends a message to all of the neighbors,telling them that this device is of
 
 ##Server
 Though RevS adopts P2P,RevS still needs a server to function.But,the server is only needed when a device is bootstrapping.You can also use your server for other purposes,like sending push messages.
+
+##UDP Hole Punching
+RevS uses UDP Hole punching in order to bypass the NATs.It's described in [this page](http://www.brynosaurus.com/pub/net/p2pnat/) and [this page](http://tools.ietf.org/html/rfc5128).
