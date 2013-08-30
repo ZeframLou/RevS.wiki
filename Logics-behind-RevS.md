@@ -5,25 +5,26 @@ RevS uses APS(Adaptive Probabilistic Search) as its search algorithm.See this [L
 ##Joining and leaving the network
 
 ###Joining
-1. RevS asks your server for a list of random chosen neighbors if the local list doesn't exist.Format: **ID{JOIN}|ARG{Address1,isOnline[;]Address2,isOnline[;]Address3[,]isOnline...}**
-2. RevS sends a message to all of the neighbors,telling them that this device is online.Format: **ID{JOIN}|ARG{localAddress}** .
+1. RevS asks your server for a list of random chosen neighbors if the local list doesn't exist.The server returns a message like this: **ID{IPLIST}|ARG{deviceHash1|publicAddress1,privateAddress1|isOnline[;]deviceHash2|publicAddress2,privateAddress2|isOnline[;]deviceHash3|publicAddress3,privateAddress3|isOnline...}**  
+The **deviceHash** is the SHA-1 value of **publicAddress,privateAddress** .                                                                                                                         
+2. RevS sends a message to all of the neighbors,telling them that this device is online.Format: **ID{JOIN}|ARG{deviceHash[;]localPublicAddress[;]localPrivateAddress}** .
 
 ###Leaving
-RevS sends a message to all of the neighbors,telling them that this device is offline.Format: **ID{QUIT}|ARG{localAddress}** .
+RevS sends a message to all of the neighbors,telling them that this device is offline.Format: **ID{QUIT}|ARG{deviceHash[;]localPublicAddress[;]localPrivateAddress}** .
 
 ##Downloading
-1. The local device sends a message to **K** neighbors(K defined in RSConstants.h)with the highest probability value.Format: **ID{S}|ARG{requesterIP[;]localAddress[;]fileName[;]timeToLive}** .
+1. The local device sends a message to **K** neighbors(K defined in RSConstants.h)with the highest probability value.Format: **ID{S}|ARG{requesterPublicIP[;]requesterPrivateIP[;]localPublicIP[;]localPrivateIP[;]fileName[;]timeToLive}** .
 2. The remote device checks if it has the requested file.
- * If it has the file,then it sends a message to the requester telling that it has the file.Format: **ID{HASFILE}|ARG{fileName[;]localAddress}** .Then,it sends another message to the previous sender of the search query,increases the probability value on this path.Format: **ID{INC}|ARG{probabilityIndexIncreaseAmount[;]localAddress}** .
- * If it doesn't have the file,it passes the query to **K_NEIGHBOR** neighbors with the highest probability value,formatted like the one described in (1).
-3. The device receives the "HASFILE" message and sends a message to ask for the file.Format: **ID{DFILE}|ARG{fileName[;]localAddress}** .
+ * If it has the file,then it sends a message to the requester telling that it has the file.Format: **ID{HASFILE}|ARG{fileName[;]localPublicAddress[;]localPrivateAddress}** .Then,it sends another message to the previous sender of the search query,increases the probability value on this path.Format: **ID{INC}|ARG{probabilityIndexIncreaseAmount[;]localPublicAddress[;]localPrivateAddress}** .
+ * If it doesn't have the file,it passes the query to **K_NEIGHBOR** neighbors with the highest probability value,returns to step 1.
+3. The device receives the "HASFILE" message and sends a message to ask for the file.Format: **ID{DFILE}|ARG{fileName[;]localPublicAddress[;]localPrivateAddress}** .
 4. The remote device sends the file's data.Format: **ID{FILE}|ARG{fileName[;]dataString}** .Then the device saves the data in STORED_DATA_DIRECTORY(See in RSConstants.h).
 
 ##Uploading
-1. The local device sends a message to **K_UPLOAD** neighbors(Defined in RSConstants.h),telling them to ask for the file.Format: **ID{UFILE}|ARG{fileName[;]localAddress[;]timeToLive}** .
-2. The remote devices replie the message.Format: **ID{ASKFILE}|ARG{fileName[;]localAddress[;]timeToLive}** .
-3. The local device sends the file's data to the remote devices.Format: **ID{SENDFILE}|ARG{fileName[;]dataString[;]timeToLive[;]localAddress}** .
-4. The remote devices save the file,pass the file to their neighbors,repeat from the top until the **timeToLive** turns to zero.
+1. The local device sends a message to **K_UPLOAD** neighbors(Defined in RSConstants.h),telling them to ask for the file.Format: **ID{UFILE}|ARG{fileName[;]localPublicAddress[;]localPrivateAddress[;]timeToLive}** .
+2. The remote devices replie the message.Format: **ID{ASKFILE}|ARG{fileName[;]localPublicAddress[;]localPrivateAddress[;]timeToLive}** .
+3. The local device sends the file's data to the remote devices.Format: **ID{SENDFILE}|ARG{fileName[;]dataString[;]timeToLive[;]localPublicAddress[;]localPrivateAddress}** .
+4. The remote devices save the file,pass the file to their neighbors,returns to step 1 until the **timeToLive** turns to zero.
 
 ##Server
 Though RevS adopts P2P,RevS still needs a server to function.But,the server is only needed when a device is bootstrapping.You can also use your server for other purposes,like sending push messages.
