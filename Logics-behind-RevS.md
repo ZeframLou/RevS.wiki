@@ -7,7 +7,8 @@ RevS uses APS(Adaptive Probabilistic Search) as its search algorithm.See this [L
 ###Joining
 1. RevS asks your server for a list of random chosen neighbors if the local list doesn't exist.The server returns a message like this: **ID{IPLIST}|ARG{deviceHash1|publicAddress1,privateAddress1|isOnline[;]deviceHash2|publicAddress2,privateAddress2|isOnline[;]deviceHash3|publicAddress3,privateAddress3|isOnline...}**  
 The **deviceHash** is the SHA-1 value of **publicAddress,privateAddress** .                                                                                                                         
-2. RevS sends a message to all of the neighbors,telling them that this device is online.Format: **ID{JOIN}|ARG{deviceHash[;]localPublicAddress[;]localPrivateAddress}** .
+2. RevS sends a message to all of the neighbors,telling them that this device is online.Format: **ID{JOIN}|ARG{deviceHash[;]localPublicAddress[;]localPrivateAddress}** .    
+In case that the device's address has changed since last time,the device also sends the message to the server.
 
 ###Leaving
 RevS sends a message to all of the neighbors,telling them that this device is offline.Format: **ID{QUIT}|ARG{deviceHash[;]localPublicAddress[;]localPrivateAddress}** .
