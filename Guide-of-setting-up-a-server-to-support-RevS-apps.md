@@ -19,7 +19,7 @@ When a client wants to send messages to another client,
 
 1. It sends a message to the server.    
 Message format: **ID{CONS}|ARG{localPublicIP[;]localPrivateIP[;]remotePublicIP[;]remotePrivateIP}**  
-2. The server sends a message to the remote client.    
+2. The server sends a message to the remote client and the requester.    
 Message format: **ID{CONC}|ARG{requesterPublicIP[;]requesterPrivateIP}**  
 
 and thats all the server does in NAT Hole punching.
