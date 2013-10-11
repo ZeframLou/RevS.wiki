@@ -1,0 +1,5 @@
+#Messaging
+The essential part of RevS is P2P messaging.Unlike P2P messaging many P2P applications,RevS's messaging has a very low value of failure.That's because RevS adopts a variety of direct communicating methods.
+You see,the biggest enemy a P2P implementation has to defeat is the routers,or to be exact,the Network Address Translators(NATs).These little devils don't allow devices from the outside start a connection with devices inside the NATs' private networks.So we must work a way around it.
+##NAT port mapping
+NAT port mapping is a protocol created by Apple Inc.Basically,it allows an outside device start a connection with an inside device.It's really great,it's supported by about all major router companies,it's simple,it just works.But still,there are people who doesn't want to get rid of their decade-old routers
