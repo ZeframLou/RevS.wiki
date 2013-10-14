@@ -28,4 +28,7 @@ Third and the last,with a server,you can have a bit more control over the networ
 
 #Other details
 ##Pinpointing in private networks
-RevS only uses one port to communicate.But this becomes a problem when there are multiple devices running RevS applications in one private network.They all use one public socket,and messages could be sent to wrong clients.So what could we do?
+RevS only uses one port to communicate.But this becomes a problem when there are multiple devices running RevS applications in one private network.They all use one public socket,and messages could be sent to wrong clients.So what could we do?Well,all we need to know is the receiver's address in the private network,and when the message is sent to the wrong client,that client just reads the receiver's private address,and resend this message to the actual receiver.
+
+##Encryption
+Every message sent by RevS applications is encrypted using AES-256.So it's highly unlikely that somebody would illegally decrypt it.It's very secured.
