@@ -56,5 +56,9 @@ Welcome.I'm glad you chose to adopt RevS.The API of RevS is very easy to use.The
 ###Leave the network
     [RSClient quit];
 
+##Server
+    [RSServer start];
+    [RSServer stop];
+
 ##Sharing data between apps
 All messages sent by RevS are AES-256 encrypted.If you want to let your app share data with another RevS app,you would need to contact the developer of that app and share the encryption code.You can also use the same code in your different apps,in order to create a bigger P2P network.
