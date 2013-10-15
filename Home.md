@@ -5,5 +5,5 @@
 ***
 
 ###Specs
- * [Logics behind RevS](https://github.com/theGreatLzbdd/RevS/wiki/Logics-behind-RevS)
+ * [How does RevS work](https://github.com/theGreatLzbdd/RevS/wiki/How-does-RevS-work)
  * [RevS Message Protocol](https://github.com/theGreatLzbdd/RevS/wiki/RevS-Message-Protocol)
