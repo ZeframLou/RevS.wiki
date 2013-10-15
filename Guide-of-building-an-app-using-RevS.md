@@ -32,30 +32,29 @@ Welcome.I'm glad you chose to adopt RevS.The API of RevS is very easy to use.The
 ##Messaging
 
 ###Initialize
-    RSMessenger *messenger = [RSMessenger messengerWithPort:port];
-    [messenger addDelegate:self];
+    RSMessenger *messenger = [RSMessenger messengerWithPort:port delegate:self];
     
 ###Send message
-    [messenger sendTcpMessage:messageString toHost:host];//All messages are encrypted with AES-256,so you need to decrypt the received  
+    [messenger sendUdpMessage:message toHostWithPublicAddress:publicAddress privateAddress:privateAddress tag:tag];//All messages are encrypted with AES-256,so you need to decrypt the received  
     data using the decryptData:withKey: method.Don't forget to change the code defined in RSConstants.h
 
 ###Message delegate
-    - (void)messenger:(RSMessager *)messenger didRecieveData:(NSData *)data tag:(NSInteger)tag
+    - (void)messenger:(RSMessenger *)messenger didRecieveMessageWithIdentifier:(NSString *)identifier arguments:(NSArray *)arguments tag:(NSInteger)tag
     {
         NSString *message = [NSData decryptData:data withKey:MESSAGE_CODE];//Don't forget to change the code defined in RSConstants.h
         //The tag argument is for your own convenience,you can use it as an array index,identifier,etc.
     }
-    - (void)messenger:(RSMessager *)messenger didWriteDataWithTag:(NSInteger)tag
+    - (void)messenger:(RSMessenger *)messenger didSendMessage:(NSString *)message toPublicAddress:(NSString *)publicAddress privateAddress:(NSString *)privateAddress tag:(NSInteger)tag
     {
         //Do stuff
     }
 
 ##Network actions
 ###Join the network
-    [RSNodeManage join];
+    [RSClient join];
 
 ###Leave the network
-    [RSNodeManage quit];
+    [RSClient quit];
 
 ##Sharing data between apps
 All messages sent by RevS are AES-256 encrypted.If you want to let your app share data with another RevS app,you would need to contact the developer of that app and share the encryption code.You can also use the same code in your different apps,in order to create a bigger P2P network.
