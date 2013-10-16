@@ -1,5 +1,5 @@
 ###Guides
- * [Guide of using RevS in your app](https://github.com/theGreatLzbdd/RevS/wiki/Guide-of-building-an-app-using-RevS(Objective-C\))
+ * [Guide of using RevS in your app](https://github.com/theGreatLzbdd/RevS/wiki/Guide-of-using-RevS-in-your-app)
 
 ***
 
