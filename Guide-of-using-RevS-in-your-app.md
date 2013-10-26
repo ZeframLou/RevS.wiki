@@ -1,10 +1,20 @@
 ##Intro
 Welcome.I'm glad you chose to adopt RevS.The API of RevS is very easy to use.The following is the guide to use RevS in your app.
 
+##Adding RevS to your project
+To add RevS to your project
+ * Add all the files in RevS in your project
+ * Link Security.framework and CFNetwork.framework to your project
+ * Import RevS.h  
+
+And then you're done.
+
 ##Initialize
-    [RSNodeManage join];//Join the network
+    [RSClient join];//Join the network
     [RSDownload addDelegate:self];//Add delegate and start listening download requests
     [RSUpload addDelegate:self];//Add delegate and start listening upload requests
+    [RSPortMapper addMapperWithPort:MESSAGE_PORT];
+    [RSPortMapper start];//Start the NAT Port Mapper
     
 
 ##Download
