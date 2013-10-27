@@ -13,15 +13,12 @@ And then you're done.
     [RSClient join];//Join the network
     [RSDownload addDelegate:self];//Add delegate and start listening download requests
     [RSUpload addDelegate:self];//Add delegate and start listening upload requests
-    [RSPortMapper addMapperWithPort:MESSAGE_PORT];
-    [RSPortMapper start];//Start the NAT Port Mapper
-    
 
 ##Download
     [RSDownload downloadFile:fileName];
     
 ###Download Delegate
-    - (void)didDownloadFile:(NSString *)fileName
+    - (void)didDownloadFile:(NSString *)fileName fromPublicAddress:(NSString *)publicAddress privateAddress:(NSString *)privateAddress
     {
         //Do stuff with the downloaded file
         //All files are stored in the STORED_DATA_DIRECTORY.See RSConstants.h and change it if you want.
@@ -31,7 +28,7 @@ And then you're done.
     [RSUpload uploadFile:fileName];
     
 ###Upload Delegate
-    - (void)didUploadFile:(NSString *)fileName
+    - (void)didUploadFile:(NSString *)fileName toPublicAddress:(NSString *)publicAddress privateAddress:(NSString *)privateAddress
     {
         //Do stuff
         //All files are stored in the STORED_DATA_DIRECTORY.See RSConstants.h and change it if you want.
@@ -43,23 +40,13 @@ And then you're done.
 
 ###Initialize
     RSMessenger *messenger = [RSMessenger messengerWithPort:port delegate:self];
+    [RSMessenger registerMessageIdentifiers: delegate:];
     
 ###Send message
     [messenger sendUdpMessage:message toHostWithPublicAddress:publicAddress privateAddress:privateAddress tag:tag];//All messages are encrypted with AES-256,so you need to decrypt the received  
     data using the decryptData:withKey: method.Don't forget to change the code defined in RSConstants.h
 
-###Message delegate
-    - (void)messenger:(RSMessenger *)messenger didRecieveMessageWithIdentifier:(NSString *)identifier arguments:(NSArray *)arguments tag:(NSInteger)tag
-    {
-        NSString *message = [NSData decryptData:data withKey:MESSAGE_CODE];//Don't forget to change the code defined in RSConstants.h
-        //The tag argument is for your own convenience,you can use it as an array index,identifier,etc.
-    }
-    - (void)messenger:(RSMessenger *)messenger didSendMessage:(NSString *)message toPublicAddress:(NSString *)publicAddress privateAddress:(NSString *)privateAddress tag:(NSInteger)tag
-    {
-        //Do stuff
-    }
-
-##Network actions
+##Client
 ###Join the network
     [RSClient join];
 
@@ -67,7 +54,10 @@ And then you're done.
     [RSClient quit];
 
 ##Server
+###Start
     [RSServer start];
+    [RSServer listenForMessagesWithIdentifiers:identifiers];
+###Stop
     [RSServer stop];
 ###Server Delegate
     - (void)serverDidRecieveMessageWithIdentifier:(NSString *)identifier arguments:(NSArray *)arguments
@@ -75,4 +65,4 @@ And then you're done.
         //Do stuff
     }
 ##Sharing data between apps
-All messages sent by RevS are AES-256 encrypted.If you want to let your app share data with another RevS app,you would need to contact the developer of that app and share the encryption code.You can also use the same code in your different apps,in order to create a bigger P2P network.
+All messages sent by RevS are AES-256 encrypted.If you want to let your app share data with another RevS app,you would need to contact the developer of that app and share the encryption code.You can also use the same encryption code in different apps you made,in order to create a bigger P2P network.
