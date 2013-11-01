@@ -1,5 +1,8 @@
-##Intro
-Welcome.I'm glad you chose to adopt RevS.The API of RevS is very easy to use.The following is the guide to use RevS in your app.
+#Intro
+Welcome.I'm glad you chose to adopt RevS.RevS is very easy to use.The following is a guide to use RevS in your app.
+
+##Should you use RevS?
+RevS is great and all,but it's not suited for everyone.RevS and other P2P stuff are for applications/online services that is or will be great(in user amount).For example,if you just want to build a simple blog or a small forum,using P2P is a bit too much.But if you want to build something as big as Facebook or Twitter,using P2P could really help you a lot.You could spend little money to support a gigantic online service.So,decide whether to use RevS based on what you are going to build,and make it right.
 
 ##Adding RevS to your project
 To add RevS to your project
@@ -9,6 +12,10 @@ To add RevS to your project
 
 And then you're done.
 
+##Sharing data between apps
+All messages sent by RevS are AES-256 encrypted.If you want to let your app share data with another RevS app,you would need to contact the developer of that app and share the encryption code.You can also use the same encryption code in different apps you made,in order to create a bigger P2P network.
+
+#Code snippets
 ##Initialize
     [RSClient join];//Join the network
     [RSDownload addDelegate:self];//Add delegate and start listening download requests
@@ -64,5 +71,3 @@ And then you're done.
     {
         //Do stuff
     }
-##Sharing data between apps
-All messages sent by RevS are AES-256 encrypted.If you want to let your app share data with another RevS app,you would need to contact the developer of that app and share the encryption code.You can also use the same encryption code in different apps you made,in order to create a bigger P2P network.
