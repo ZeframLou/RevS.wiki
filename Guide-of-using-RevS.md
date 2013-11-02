@@ -13,7 +13,7 @@ To add RevS to your project
 And then you're done.
 
 ##Sharing data between apps
-All messages sent by RevS are AES-256 encrypted.If you want to let your app share data with another RevS app,you would need to contact the developer of that app and share the encryption code.You can also use the same encryption code in different apps you made,in order to create a bigger P2P network.
+All messages sent by RevS are AES-256 encrypted.If you want to let your app share data with another RevS app,you would need to share the encryption code,in order to create a bigger P2P network.
 
 #Code snippets
 ##Initialize
