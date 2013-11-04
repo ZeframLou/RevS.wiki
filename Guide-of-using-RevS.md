@@ -4,6 +4,12 @@ Welcome.I'm glad you chose to adopt RevS.RevS is very easy to use.The following 
 ##Should you use RevS?
 RevS is great and all,but it's not suited for everyone.RevS and other P2P stuff are for applications/online services that is or will be great(in user amount).For example,if you just want to build a simple blog or a small forum,using P2P is a bit too much.But if you want to build something as big as Facebook or Twitter,using P2P could really help you a lot.You could spend little money to support a gigantic online service.So,decide whether to use RevS based on what you are going to build,and make it right.
 
+##How do you make a P2P app?
+I'm almost sure that you never made a P2P app before.So I'm gonna tell you how to make a P2P app.  
+As you might know,the P2P model is very different from the server-client model.But thankfully,I made functions that allow you to download and upload files similar to the server-client model.When you upload a file,you just upload it,never mind who receives it,just leave the rest.And downloading is just as simple.
+Another thing you would want to know is messaging.RevS allows you to establish a direct P2P connection with practically any device.  
+Well,I couldn't make this any simpler,that's because RevS is simple.It contains the basic stuff,you can just see RevS as a replacement of the old networking parts you use.
+
 ##Adding RevS to your project
 To add RevS to your project
  * Add all the files in RevS in your project
