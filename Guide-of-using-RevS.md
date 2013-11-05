@@ -8,7 +8,7 @@ RevS is great and all,but it's not suited for everyone.RevS and other P2P stuff 
 I'm almost sure that you never made a P2P app before.So I'm gonna tell you how to make a P2P app.  
 As you might know,the P2P model is very different from the server-client model.But thankfully,I made functions that allow you to download and upload files similar to the server-client model.When you upload a file,you just upload it,never mind who receives it,just leave the rest.And downloading is just as simple.
 Another thing you would want to know is messaging.RevS allows you to establish a direct P2P connection with practically any device.  
-Well,I couldn't make this any simpler,that's because RevS is simple.It contains the basic stuff,you can just see RevS as a replacement of the old networking parts you use.
+Well,I couldn't make this any simpler,that's because RevS is simple.It contains the basic stuff,you can just see RevS as a replacement of the old networking parts you use.So you don't have to learn anything to just adopt RevS.
 
 ##Adding RevS to your project
 To add RevS to your project
