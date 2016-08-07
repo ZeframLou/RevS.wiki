@@ -45,8 +45,8 @@ All messages sent by RevS are AES-256 encrypted.If you want to let your app shar
     {
         //Do stuff
         //All files are stored in the STORED_DATA_DIRECTORY.See RSConstants.h and change it if you want.
-        //NOTE:this method is called when the upload request was received by someone and asked for this file.
-        //It doesn't necessarily means that the upload was succeeded.
+        //NOTE:this method is called when an download request is received and the app begins transferring the requested file.
+        //It doesn't necessarily mean that the transfer was successful.
     }
     
 ##Messaging
